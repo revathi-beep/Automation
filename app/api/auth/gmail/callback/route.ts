@@ -1,0 +1,13 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getOAuthClient, saveTokens } from '@/lib/gmail';
+
+export async function GET(req: NextRequest) {
+  const code = req.nextUrl.searchParams.get('code');
+  if (!code) return NextResponse.json({ error: 'No code' }, { status: 400 });
+
+  const client = getOAuthClient();
+  const { tokens } = await client.getToken(code);
+  saveTokens(tokens as Record<string, unknown>);
+
+  return NextResponse.redirect(new URL('/settings/gmail', req.url));
+}

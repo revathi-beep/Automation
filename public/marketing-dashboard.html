@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing KPI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8f9fa;
+  --color-text-primary: #111111;
+  --color-text-secondary: #6b7280;
+  --color-border-tertiary: #e5e7eb;
+  --color-border-secondary: #d1d5db;
+  --border-radius-md: 6px;
+  --border-radius-lg: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'DM Sans',sans-serif;}
+body{background:var(--color-background-primary);color:var(--color-text-primary);padding:0 20px 40px;}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0 .8rem;border-bottom:.5px solid var(--color-border-tertiary);margin-bottom:.9rem;}
+.hdr-l{display:flex;align-items:center;gap:10px;}
+.logo-li{width:22px;height:22px;border-radius:4px;background:#0A66C2;display:flex;align-items:center;justify-content:center;}
+.logo-li span{color:#fff;font-weight:700;font-size:11px;font-style:italic;font-family:'DM Sans',sans-serif;}
+.logo-ga{width:22px;height:22px;border-radius:4px;background:#E37400;display:flex;align-items:center;justify-content:center;}
+.logo-ga span{color:#fff;font-weight:700;font-size:9px;font-family:'DM Sans',sans-serif;}
+.hdr h1{font-size:15px;font-weight:600;letter-spacing:-0.2px;}
+.hdr .sub{font-size:11px;color:var(--color-text-secondary);}
+.hdr-right{display:flex;align-items:center;gap:6px;}
+.period-badge{font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:3px 9px;color:var(--color-text-secondary);}
+.act-btn{display:flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;padding:4px 10px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);}
+.act-btn:hover{background:var(--color-background-secondary);}
+
+#importScreen{padding:1rem 0 1.5rem;}
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem;}
+.imp-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px 16px;text-align:center;transition:all .2s;}
+.imp-card.drag{border-color:#888;}
+.imp-card.done-li{border-color:#0A66C2;background:rgba(10,102,194,0.03);}
+.imp-card.done-ga{border-color:#E37400;background:rgba(227,116,0,0.03);}
+.imp-card h3{font-size:12px;font-weight:600;margin:8px 0 4px;}
+.imp-card p{font-size:10px;color:var(--color-text-secondary);margin-bottom:12px;line-height:1.5;}
+.pick-btn{display:inline-block;padding:5px 14px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);font-size:11px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-primary);font-family:'DM Sans',sans-serif;}
+input[type=file]{display:none;}
+.fstat{font-size:10px;margin-top:8px;min-height:14px;color:var(--color-text-secondary);}
+.fstat.ok{color:#1D9E75;font-weight:500;}.fstat.err{color:#A32D2D;}
+.gen-btn{width:100%;padding:10px;background:#1a1a1a;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:13px;font-weight:600;cursor:pointer;opacity:.35;pointer-events:none;margin-bottom:.5rem;font-family:'DM Sans',sans-serif;letter-spacing:-0.1px;}
+.gen-btn.ready{opacity:1;pointer-events:auto;}
+.partial-note{font-size:11px;color:var(--color-text-secondary);text-align:center;margin-bottom:.8rem;}
+.partial-note a{color:#0A66C2;cursor:pointer;text-decoration:underline;}
+.hist-pills-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:.8rem;}
+.hpill{padding:3px 10px;border-radius:20px;border:.5px solid var(--color-border-tertiary);font-size:10px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);font-family:'DM Sans',sans-serif;}
+.hpill:hover{border-color:#888;}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;gap:6px;flex-wrap:wrap;}
+.nav{display:flex;gap:3px;flex-wrap:wrap;}
+.nvb{padding:5px 11px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:11px;cursor:pointer;color:var(--color-text-secondary);transition:all .15s;font-family:'DM Sans',sans-serif;font-weight:400;}
+.nvb.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:600;}
+.nvb:hover:not(.on){background:var(--color-background-secondary);}
+
+.fbar{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:9px 13px;margin-bottom:.9rem;display:flex;flex-direction:column;gap:7px;}
+.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.flabel{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary);min-width:38px;}
+.fpills{display:flex;gap:4px;flex-wrap:wrap;}
+.fpill{padding:3px 11px;border-radius:20px;border:.5px solid var(--color-border-tertiary);font-size:11px;cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary);transition:all .12s;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.fpill.on{background:#0A66C2;color:#fff;border-color:#0A66C2;font-weight:600;}
+.fpill:hover:not(.on){border-color:var(--color-border-secondary);color:var(--color-text-primary);}
+.frow-week,.frow-day{display:none;}
+.frow-week.show,.frow-day.show{display:flex;}
+.fcrumb{font-size:10px;color:var(--color-text-secondary);display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+.fcrumb .sep{color:var(--color-border-secondary);}
+.fcrumb .act{color:var(--color-text-primary);font-weight:600;}
+
+.vp{display:none;}.vp.on{display:block;}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-bottom:.9rem;}
+.kc{border-radius:var(--border-radius-md);padding:11px 13px;}
+.kc.li-kc{background:rgba(10,102,194,0.07);border:.5px solid rgba(10,102,194,0.15);}
+.kc.ga-kc{background:rgba(227,116,0,0.07);border:.5px solid rgba(227,116,0,0.15);}
+.kc.both-kc{background:var(--color-background-secondary);}
+.kl{font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:flex;align-items:center;gap:4px;font-weight:500;}
+.kl-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.kv{font-size:18px;font-weight:600;line-height:1;color:var(--color-text-primary);letter-spacing:-0.3px;}
+.ks{font-size:10px;color:var(--color-text-secondary);margin-top:3px;}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.9rem;}
+.crow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.9rem;}
+.cfull{margin-bottom:.9rem;}
+.cc{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px;}
+.cc-li{border-color:rgba(10,102,194,0.2);}
+.cc-ga{border-color:rgba(227,116,0,0.2);}
+.cc h3{font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-bottom:7px;display:flex;align-items:center;gap:5px;letter-spacing:-0.1px;}
+.cw{position:relative;width:100%;height:200px;}
+.cwtall{position:relative;width:100%;height:240px;}
+.cwsm{position:relative;width:100%;height:165px;}
+.cwxsm{position:relative;width:100%;height:135px;}
+.leg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:5px;font-size:10px;color:var(--color-text-secondary);}
+.li-item{display:flex;align-items:center;gap:4px;}
+.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.sdiv{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-secondary);margin:1rem 0 .7rem;padding-bottom:4px;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px;}
+.dbar-row{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.dbar-label{flex:0 0 150px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-primary);}
+.dbar-track{flex:1;background:var(--color-background-secondary);border-radius:3px;height:7px;overflow:hidden;}
+.dbar-fill{height:7px;border-radius:3px;}
+.dbar-val{flex:0 0 30px;text-align:right;font-size:10px;color:var(--color-text-secondary);}
+.dbar-extra{flex:0 0 36px;text-align:right;font-size:10px;color:var(--color-text-secondary);}
+.no-data{font-size:11px;color:var(--color-text-secondary);font-style:italic;padding:16px;text-align:center;border:.5px dashed var(--color-border-tertiary);border-radius:var(--border-radius-md);}
+.src-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600;margin-left:3px;}
+.li-tag{background:rgba(10,102,194,0.1);color:#0A66C2;}
+.ga-tag{background:rgba(227,116,0,0.1);color:#E37400;}
+.ds-row{display:flex;align-items:center;gap:8px;margin-bottom:.9rem;padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);}
+.ds-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary);}
+.ds-dot{width:8px;height:8px;border-radius:50%;}
+.ds-sep{width:1px;height:14px;background:var(--color-border-tertiary);}
+.hist-drawer{display:none;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px 13px;margin-bottom:.9rem;}
+.hist-drawer.open{display:block;}
+.funnel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:4px 0 2px;}
+.funnel-step{text-align:center;padding:13px 6px;position:relative;}
+.funnel-step:not(:last-child)::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--color-border-secondary);}
+.funnel-label{font-size:9px;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;font-weight:500;}
+.funnel-val{font-size:19px;font-weight:700;letter-spacing:-0.5px;}
+.funnel-sub{font-size:10px;color:var(--color-text-secondary);margin-top:2px;}
+.funnel-src{font-size:9px;margin-top:3px;font-weight:600;}
+.demo-tabs{display:flex;gap:4px;margin-bottom:.9rem;flex-wrap:wrap;}
+.dtab{padding:4px 12px;border-radius:20px;border:.5px solid var(--color-border-tertiary);font-size:11px;cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary);font-family:'DM Sans',sans-serif;font-weight:400;}
+.dtab.on{background:#0A66C2;color:#fff;border-color:#0A66C2;font-weight:600;}
+.dtab:hover:not(.on){background:var(--color-background-secondary);}
+.dvp{display:none;}.dvp.on{display:block;}
+</style>
+</head>
+<body>
+<div style="padding:0 2px;">
+<div class="hdr">
+  <div class="hdr-l">
+    <div style="display:flex;align-items:center;gap:5px;">
+      <div class="logo-li"><span>in</span></div>
+      <span style="font-size:13px;color:var(--color-border-secondary);">+</span>
+      <div class="logo-ga"><span>GA</span></div>
+    </div>
+    <div>
+      <h1>Marketing Dashboard</h1>
+      <div class="sub" id="hdrSub">Import your data to get started</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span class="period-badge" id="hdrPeriod"><i class="ti ti-calendar" aria-hidden="true"></i> No data</span>
+    <button class="act-btn" id="histBtn" onclick="toggleHist()" style="display:none;"><i class="ti ti-history" aria-hidden="true"></i> History <span id="histBadge" style="background:#1a1a1a;color:#fff;border-radius:10px;font-size:9px;padding:1px 5px;font-weight:700;margin-left:2px;"></span></button>
+    <button class="act-btn" id="reimportBtn" onclick="goImport()" style="display:none;"><i class="ti ti-refresh" aria-hidden="true"></i> New upload</button>
+  </div>
+</div>
+
+<!-- IMPORT SCREEN -->
+<div id="importScreen">
+  <div style="font-size:14px;font-weight:600;margin-bottom:4px;letter-spacing:-0.2px;">Import your marketing data</div>
+  <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:1rem;line-height:1.6;">Upload your LinkedIn Campaign Manager exports and/or Google Analytics snapshot. You can upload one or all three files.</div>
+  <div class="imp-grid">
+    <div class="imp-card" id="dropLI" ondragover="onDrag(event,'dropLI')" ondragleave="offDrag('dropLI')" ondrop="onDropFile(event,'li')">
+      <div style="font-size:28px;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i></div>
+      <h3><div class="logo-li" style="width:14px;height:14px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-right:3px;"><span style="font-size:8px;">in</span></div> Ad Performance Report</h3>
+      <p>creative_performance_report.csv<br>Campaign Manager → Reports → Export</p>
+      <label class="pick-btn" for="fileLI"><i class="ti ti-upload" aria-hidden="true"></i> Choose file</label>
+      <input type="file" id="fileLI" accept=".csv" onchange="loadFile(this,'li')">
+      <div class="fstat" id="statLI">No file selected</div>
+    </div>
+    <div class="imp-card" id="dropDM" ondragover="onDrag(event,'dropDM')" ondragleave="offDrag('dropDM')" ondrop="onDropFile(event,'dm')">
+      <div style="font-size:28px;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-users" aria-hidden="true"></i></div>
+      <h3><div class="logo-li" style="width:14px;height:14px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-right:3px;"><span style="font-size:8px;">in</span></div> Demographics Report</h3>
+      <p>demographics_report.csv<br>Campaign Manager → Reports → Demographics</p>
+      <label class="pick-btn" for="fileDM"><i class="ti ti-upload" aria-hidden="true"></i> Choose file</label>
+      <input type="file" id="fileDM" accept=".csv" onchange="loadFile(this,'dm')">
+      <div class="fstat" id="statDM">No file selected</div>
+    </div>
+  </div>
+  <div class="imp-grid" style="grid-template-columns:1fr;">
+    <div class="imp-card" id="dropGA" ondragover="onDrag(event,'dropGA')" ondragleave="offDrag('dropGA')" ondrop="onDropFile(event,'ga')">
+      <div style="font-size:28px;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+      <h3><div class="logo-ga" style="width:14px;height:14px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-right:3px;"><span style="font-size:7px;">GA</span></div> Google Analytics — Reports Snapshot</h3>
+      <p>Reports_snapshot.csv · GA4 → Reports → Share → Download CSV</p>
+      <label class="pick-btn" for="fileGA"><i class="ti ti-upload" aria-hidden="true"></i> Choose file</label>
+      <input type="file" id="fileGA" accept=".csv" onchange="loadFile(this,'ga')">
+      <div class="fstat" id="statGA">No file selected</div>
+    </div>
+  </div>
+  <div class="partial-note" id="partialNote" style="display:none;">You can also <a onclick="buildDash()">generate dashboard with uploaded files only</a>.</div>
+  <button class="gen-btn" id="genBtn" onclick="buildDash()"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Generate Marketing Dashboard</button>
+  <div id="histSection" style="display:none;margin-top:.8rem;">
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-history" aria-hidden="true" style="font-size:11px;vertical-align:-1px;margin-right:3px;"></i>Recent sessions:</div>
+    <div class="hist-pills-row" id="importHistPills"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashScreen" style="display:none;">
+  <div class="ds-row" id="dsRow"></div>
+  <div class="hist-drawer" id="histDrawer">
+    <div style="font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-bottom:8px;"><i class="ti ti-history" aria-hidden="true" style="font-size:12px;margin-right:4px;"></i>Saved sessions — click to switch</div>
+    <div id="histDrawerList" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+  </div>
+
+  <div class="top-bar">
+    <div class="nav">
+      <button class="nvb on" onclick="swNav('overview',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Overview</button>
+      <button class="nvb" onclick="swNav('linkedin',this)"><i class="ti ti-ad" aria-hidden="true"></i> LinkedIn Ads</button>
+      <button class="nvb" onclick="swNav('lidemog',this)"><i class="ti ti-users" aria-hidden="true"></i> LI Demographics</button>
+      <button class="nvb" onclick="swNav('ga',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</button>
+      <button class="nvb" onclick="swNav('cross',this)"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> Cross-channel</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="voverview" class="vp on">
+    <div class="kg" id="ovKPIs"></div>
+    <div class="sdiv"><i class="ti ti-filter" aria-hidden="true" style="font-size:11px;"></i> Cross-channel funnel</div>
+    <div class="cc cfull"><h3>LinkedIn ads → website traffic → engagement</h3><div class="funnel-grid" id="funnelGrid"></div></div>
+    <div class="crow">
+      <div class="cc cc-li"><h3><span class="src-badge li-tag">in</span> LinkedIn spend &amp; clicks</h3><div class="leg"><span class="li-item"><span class="ld" style="background:#0A66C2"></span>Spend ($)</span><span class="li-item"><span class="ld" style="background:#EF9F27;border:1px dashed #BA7517"></span>Clicks</span></div><div class="cw"><canvas id="ovLITrend" role="img" aria-label="LinkedIn trend"></canvas></div></div>
+      <div class="cc cc-ga"><h3><span class="src-badge ga-tag">GA</span> Website users — daily</h3><div class="leg"><span class="li-item"><span class="ld" style="background:#E37400"></span>New</span><span class="li-item"><span class="ld" style="background:#1D9E75;border:1px dashed #0F6E56"></span>Returning</span></div><div class="cw"><canvas id="ovGATrend" role="img" aria-label="GA trend"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- LINKEDIN ADS -->
+  <div id="vlinkedin" class="vp">
+    <div class="fbar" id="liFbar">
+      <div class="frow"><span class="flabel">Month</span><div class="fpills" id="liMonthPills"></div></div>
+      <div class="frow frow-week" id="liWeekRow"><span class="flabel">Week</span><div class="fpills" id="liWeekPills"></div></div>
+      <div class="frow frow-day" id="liDayRow"><span class="flabel">Day</span><div class="fpills" id="liDayPills"></div></div>
+      <div class="fcrumb" id="liCrumb"></div>
+    </div>
+    <div class="kg" id="liKPIs"></div>
+    <div class="cfull cc cc-li">
+      <h3><span class="src-badge li-tag">in</span> <span id="liTrendTitle">Impressions &amp; engagements — daily</span></h3>
+      <div class="leg"><span class="li-item"><span class="ld" style="background:#378ADD"></span>Impressions</span><span class="li-item"><span class="ld" style="background:#1D9E75;border:1px dashed #0F6E56"></span>Engagements</span></div>
+      <div class="cwtall"><canvas id="liMain" role="img" aria-label="LI trend"></canvas></div>
+    </div>
+    <div class="crow">
+      <div class="cc cc-li"><h3><span class="src-badge li-tag">in</span> CTR (%)</h3><div class="leg"><span class="li-item"><span class="ld" style="background:#7F77DD"></span>CTR %</span></div><div class="cw"><canvas id="liCTR" role="img" aria-label="CTR"></canvas></div></div>
+      <div class="cc cc-li"><h3><span class="src-badge li-tag">in</span> Spend ($)</h3><div class="cw"><canvas id="liSpend" role="img" aria-label="Spend"></canvas></div></div>
+    </div>
+    <div class="crow">
+      <div class="cc cc-li"><h3><span class="src-badge li-tag">in</span> CPM &amp; CPC</h3><div class="leg"><span class="li-item"><span class="ld" style="background:#D4537E"></span>CPM</span><span class="li-item"><span class="ld" style="background:#1D9E75;border:1px dashed #0F6E56"></span>CPC</span></div><div class="cw"><canvas id="liCPMCPC" role="img" aria-label="CPMCPC"></canvas></div></div>
+      <div class="cc cc-li"><h3><span class="src-badge li-tag">in</span> Reach vs Impressions</h3><div class="cw"><canvas id="liReach" role="img" aria-label="Reach"></canvas></div></div>
+    </div>
+    <div class="sdiv"><span class="src-badge li-tag">in</span> Campaign performance</div>
+    <div class="cc cfull" style="overflow-x:auto;" id="liCampTable"></div>
+  </div>
+
+  <!-- LI DEMOGRAPHICS -->
+  <div id="vlidemog" class="vp">
+    <div class="sdiv"><span class="src-badge li-tag">in</span> LinkedIn audience demographics</div>
+    <div class="demo-tabs" id="demoTabs">
+      <button class="dtab on" onclick="swDemo('seniority',this)">Job Seniority</button>
+      <button class="dtab" onclick="swDemo('function',this)">Job Function</button>
+      <button class="dtab" onclick="swDemo('title',this)">Job Title</button>
+      <button class="dtab" onclick="swDemo('industry',this)">Industry</button>
+      <button class="dtab" onclick="swDemo('company',this)">Company</button>
+      <button class="dtab" onclick="swDemo('compsize',this)">Company Size</button>
+      <button class="dtab" onclick="swDemo('location',this)">Location</button>
+      <button class="dtab" onclick="swDemo('country',this)">Country</button>
+    </div>
+    <div class="dvp on" id="dseniority">
+      <div class="crow3">
+        <div class="cc cc-li"><h3>Impressions by seniority</h3><div class="cwsm"><canvas id="dSenPie" role="img" aria-label="Seniority"></canvas></div></div>
+        <div class="cc cc-li" style="grid-column:span 2;"><h3>CTR by seniority</h3><div class="cwsm"><canvas id="dSenCTR" role="img" aria-label="Seniority CTR"></canvas></div></div>
+      </div>
+      <div class="cc cfull" id="dSenBars"></div>
+    </div>
+    <div class="dvp" id="dfunction">
+      <div class="crow"><div class="cc cc-li"><h3>Impressions by job function</h3><div class="cw"><canvas id="dFuncBar" role="img" aria-label="Function"></canvas></div></div><div class="cc cc-li"><h3>CTR by job function</h3><div class="cw"><canvas id="dFuncCTR" role="img" aria-label="Function CTR"></canvas></div></div></div>
+      <div class="cc cfull" id="dFuncBars"></div>
+    </div>
+    <div class="dvp" id="dtitle"><div class="cc cfull"><h3>Top job titles — impressions &amp; CTR</h3><div id="dTitleBars"></div></div></div>
+    <div class="dvp" id="dindustry">
+      <div class="cc cfull"><h3>Top industries — impressions</h3><div style="position:relative;width:100%;height:320px;"><canvas id="dIndBar" role="img" aria-label="Industry"></canvas></div></div>
+      <div class="cc cfull" style="margin-top:.9rem;" id="dIndBars"></div>
+    </div>
+    <div class="dvp" id="dcompany"><div class="cc cfull"><h3>Top companies by impressions</h3><div id="dCompBars"></div></div></div>
+    <div class="dvp" id="dcompsize">
+      <div class="crow"><div class="cc cc-li"><h3>Impressions by company size</h3><div class="cw"><canvas id="dSzPie" role="img" aria-label="Size"></canvas></div></div><div class="cc cc-li"><h3>CTR by company size</h3><div class="cw"><canvas id="dSzCTR" role="img" aria-label="Size CTR"></canvas></div></div></div>
+      <div class="cc cfull" id="dSzBars"></div>
+    </div>
+    <div class="dvp" id="dlocation"><div class="cc cfull"><h3>Top locations — impressions &amp; CTR</h3><div id="dLocBars"></div></div></div>
+    <div class="dvp" id="dcountry">
+      <div class="crow"><div class="cc cc-li"><h3>Impressions by country</h3><div class="cwsm"><canvas id="dCtryPie" role="img" aria-label="Country"></canvas></div></div><div class="cc cc-li"><h3>Clicks by country</h3><div class="cwsm"><canvas id="dCtryClk" role="img" aria-label="Country clicks"></canvas></div></div></div>
+    </div>
+    <div class="no-data" id="demoNoData" style="display:none;">Upload the LinkedIn Demographics Report to view audience data.</div>
+  </div>
+
+  <!-- GA -->
+  <div id="vga" class="vp">
+    <div class="kg" id="gaKPIs"></div>
+    <div class="cfull cc cc-ga"><h3><span class="src-badge ga-tag">GA</span> <span id="gaTrendTitle">New vs returning — daily</span></h3><div class="leg"><span class="li-item"><span class="ld" style="background:#E37400"></span>New</span><span class="li-item"><span class="ld" style="background:#1D9E75;border:1px dashed #0F6E56"></span>Returning</span></div><div class="cwtall"><canvas id="gaMain" role="img" aria-label="GA trend"></canvas></div></div>
+    <div class="crow"><div class="cc cc-ga"><h3><span class="src-badge ga-tag">GA</span> Traffic source split</h3><div class="leg" id="gaSrcLeg"></div><div class="cwsm"><canvas id="gaSrcPie" role="img" aria-label="Sources"></canvas></div></div><div class="cc cc-ga"><h3><span class="src-badge ga-tag">GA</span> Sessions by source</h3><div class="cw"><canvas id="gaSrcBar" role="img" aria-label="Sessions"></canvas></div></div></div>
+    <div class="sdiv"><span class="src-badge ga-tag">GA</span> Page performance</div>
+    <div class="cc cfull" id="gaPageTable"></div>
+    <div class="sdiv"><span class="src-badge ga-tag">GA</span> Top cities</div>
+    <div class="cc cfull" id="gaCityBars"></div>
+  </div>
+
+  <!-- CROSS CHANNEL -->
+  <div id="vcross" class="vp">
+    <div class="crow"><div class="cc"><h3>Reach by channel</h3><div class="cwsm"><canvas id="crReach" role="img" aria-label="Reach"></canvas></div></div><div class="cc"><h3>Clicks / users by channel</h3><div class="cwsm"><canvas id="crClicks" role="img" aria-label="Clicks"></canvas></div></div></div>
+    <div class="sdiv"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:11px;"></i> LinkedIn → website attribution</div>
+    <div class="cc cfull" id="crossAttr"></div>
+    <div class="sdiv"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:11px;"></i> Cost efficiency</div>
+    <div class="crow3" id="crossEff"></div>
+    <div class="sdiv"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:11px;"></i> All traffic sources combined</div>
+    <div class="cc cfull" id="crossSrc"></div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+document.fonts.ready.then(()=>{
+  if(window.Chart){
+    Chart.defaults.font.family="'DM Sans', sans-serif";
+    Chart.defaults.font.size=11;
+  }
+});
+
+const SK='mkt_dash_patternlab';
+async function sg(k){try{return localStorage.getItem(k);}catch{return null;}}
+async function ss(k,v){try{localStorage.setItem(k,v);}catch{}}
+async function sd(k){try{localStorage.removeItem(k);}catch{}}
+async function getSess(){try{return JSON.parse(await sg(SK)||'[]');}catch{return[];}}
+async function saveSess(s){await ss(SK,JSON.stringify(s));}
+
+let RAW={li:null,dm:null,ga:null};
+let DATA={li:null,dm:null,ga:null};
+let curSess=null;
+const CI={};
+let liSelMonth=null,liSelWeek=null,liSelDay=null;
+
+function onDrag(e,id){e.preventDefault();document.getElementById(id).classList.add('drag');}
+function offDrag(id){document.getElementById(id).classList.remove('drag');}
+function onDropFile(e,type){e.preventDefault();offDrag(type==='li'?'dropLI':type==='dm'?'dropDM':'dropGA');const f=e.dataTransfer.files[0];if(f)processFile(f,type);}
+function loadFile(inp,type){if(inp.files[0])processFile(inp.files[0],type);}
+function processFile(file,type){
+  const stat=document.getElementById('stat'+type.toUpperCase());
+  const card=document.getElementById('drop'+type.toUpperCase());
+  stat.className='fstat';stat.textContent='Reading…';
+  const reader=new FileReader();
+  reader.onload=e=>{
+    RAW[type]=e.target.result;
+    stat.className='fstat ok';stat.textContent=`✓ ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+    card.classList.remove('drag');card.classList.add(type==='ga'?'done-ga':'done-li');checkReady();
+  };
+  reader.onerror=()=>{stat.className='fstat err';stat.textContent='Failed to read file.';};
+  reader.readAsText(file,type==='li'?'UTF-16':type==='dm'?'UTF-16':'UTF-8');
+}
+function checkReady(){
+  const has=RAW.li||RAW.dm||RAW.ga;
+  document.getElementById('genBtn').classList.toggle('ready',!!has);
+  const partial=(RAW.li||RAW.dm)&&!RAW.ga||RAW.ga&&!(RAW.li||RAW.dm);
+  document.getElementById('partialNote').style.display=partial&&has?'block':'none';
+}
+
+function sf(v){try{return parseFloat(String(v||0).replace(/[,%\s]/g,''))||0;}catch{return 0;}}
+function si(v){return Math.round(sf(v));}
+
+function parseLI(text){
+  const lines=text.split(/\r?\n/);
+  const hi=lines.findIndex(l=>l.includes('Start Date (in UTC)')&&l.includes('Total Spent'));
+  if(hi===-1)return null;
+  const remaining=lines.slice(hi).join('\n');
+  const dataLines=[];let buf='';let inQ=false;
+  for(const c of remaining){if(c==='"')inQ=!inQ;else if(c==='\n'&&!inQ){if(/^\d{1,2}\/\d{1,2}\/\d{4}/.test(buf.trim()))dataLines.push(buf);buf='';}else buf+=c;}
+  const headers=remaining.split('\n')[0].split('\t');
+  const rows=dataLines.map(l=>{const f=l.split('\t');const r={};headers.forEach((h,i)=>r[h.trim()]=f[i]?f[i].trim():'');return r;}).filter(r=>r['Start Date (in UTC)']);
+  const byDate={},byCamp={};
+  rows.forEach(r=>{
+    const d=r['Start Date (in UTC)'],c=r['Campaign Name']?.trim()||'';if(!d)return;
+    const imp=si(r['Impressions']),clk=si(r['Clicks']),spnt=sf(r['Total Spent']);
+    const conv=si(r['Conversions']),eng=si(r['Total Engagements']),reach=si(r['Reach']);
+    const ctr=sf(r['Click Through Rate']),cpm=sf(r['Average CPM']),cpc=sf(r['Average CPC']);
+    if(!byDate[d])byDate[d]={I:0,Cl:0,S:0,Cv:0,E:0,R:0,CTR_v:[],CPM_v:[],CPC_v:[]};
+    const bd=byDate[d];bd.I+=imp;bd.Cl+=clk;bd.S+=spnt;bd.Cv+=conv;bd.E+=eng;bd.R+=reach;
+    if(ctr)bd.CTR_v.push(ctr);if(cpm)bd.CPM_v.push(cpm);if(cpc)bd.CPC_v.push(cpc);
+    if(!byCamp[c])byCamp[c]={I:0,Cl:0,S:0,Cv:0,E:0,R:0,status:'',budget:0};
+    const bc=byCamp[c];bc.I+=imp;bc.Cl+=clk;bc.S+=spnt;bc.Cv+=conv;bc.E+=eng;bc.R+=reach;
+    bc.status=r['Campaign Status']||'';try{bc.budget=parseFloat(r['Campaign Total Budget']||0)||bc.budget;}catch{}
+  });
+  const sortedDates=Object.keys(byDate).sort((a,b)=>new Date(a)-new Date(b));
+  const daily=sortedDates.map(d=>{
+    const v=byDate[d],dt=new Date(d);
+    const mo=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+    const ws=Math.ceil((dt.getDate()+new Date(dt.getFullYear(),dt.getMonth(),1).getDay())/7);
+    return{date:d,I:v.I,Cl:v.Cl,S:Math.round(v.S*100)/100,Cv:v.Cv,E:v.E,R:v.R,
+      CTR:v.CTR_v.length?Math.round(v.CTR_v.reduce((a,b)=>a+b,0)/v.CTR_v.length*1000)/1000:0,
+      CPM:v.CPM_v.length?Math.round(v.CPM_v.reduce((a,b)=>a+b,0)/v.CPM_v.length*100)/100:0,
+      CPC:v.CPC_v.length?Math.round(v.CPC_v.reduce((a,b)=>a+b,0)/v.CPC_v.length*100)/100:0,
+      ER:v.I?Math.round(v.E/v.I*10000)/100:0,month:mo,
+      day:dt.getDate(),dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()],week:ws};
+  });
+  const account=rows[0]?.['Account Name']||'';
+  const totals={I:daily.reduce((s,r)=>s+r.I,0),Cl:daily.reduce((s,r)=>s+r.Cl,0),S:Math.round(daily.reduce((s,r)=>s+r.S,0)*100)/100,Cv:daily.reduce((s,r)=>s+r.Cv,0),E:daily.reduce((s,r)=>s+r.E,0),R:daily.reduce((s,r)=>s+r.R,0)};
+  return{daily,campaigns:byCamp,account,totals};
+}
+
+function parseDM(text){
+  const lines=text.split(/\r?\n/);
+  const sections={};let curSec=null,curHdr=null,curRows=[];
+  for(const line of lines){
+    if(line.includes('\t')&&line.includes('Segment')&&line.includes('Impressions')){
+      if(curSec)sections[curSec]={hdr:curHdr,rows:[...curRows]};
+      curSec=line.split('\t')[0].replace(/\s*Segment\s*/,'').trim();curHdr=line.split('\t');curRows=[];
+    } else if(curHdr&&line.trim()&&line.includes('\t')&&!line.startsWith('"')){
+      const f=line.split('\t');
+      if(f[0]&&f[1])try{const imp=parseFloat(f[1].replace(/,/g,'')||0);if(imp>0)curRows.push({name:f[0].trim(),imp:Math.round(imp),imp_pct:sf(f[2]),clk:Math.round(parseFloat(f[3].replace(/,/g,'')||0)),ctr:sf(f[5])});}catch{}
+    }
+  }
+  if(curSec)sections[curSec]={hdr:curHdr,rows:[...curRows]};
+  return sections;
+}
+
+function parseGA(text){
+  const lines=text.split(/\r?\n/);
+  const D={meta:{},overview:null,pages:[],firstSrc:[],sessSrc:[],trend:[],cities:[]};
+  for(const l of lines){
+    if(l.startsWith('# Account:'))D.meta.account=l.replace('# Account:','').trim();
+    if(l.startsWith('# Property:'))D.meta.property=l.replace('# Property:','').trim();
+    if(l.startsWith('# Start date:'))D.meta.startDate=l.replace('# Start date:','').trim();
+    if(l.startsWith('# End date:'))D.meta.endDate=l.replace('# End date:','').trim();
+  }
+  const isH=l=>/^(First user|Session source|Nth day|Town|Audience|Page title|Active users|Platform)/i.test(l.trim());
+  const ssp=t=>{const p=[];let c='';let q=false;for(const ch of t){if(ch==='"')q=!q;else if(ch===','&&!q){p.push(c);c='';}else c+=ch;}p.push(c);return p.map(x=>x.trim());};
+  let i=0;
+  while(i<lines.length){
+    const l=lines[i].trim();
+    if(l.startsWith('Active users,New users')){const v=(lines[i+1]||'').split(',');D.overview={activeUsers:sf(v[0]),newUsers:sf(v[1]),avgEngagement:sf(v[2]),eventCount:sf(v[3])};i+=2;continue;}
+    if(l.startsWith('Page title')){i++;while(i<lines.length&&lines[i].trim()&&!lines[i].startsWith('#')&&!isH(lines[i])){const v=ssp(lines[i]);if(v[0])D.pages.push({title:v[0],views:sf(v[1]),activeUsers:sf(v[2]),eventCount:sf(v[3]),bounceRate:sf(v[4])});i++;}continue;}
+    if(l.startsWith('First user source')){i++;while(i<lines.length&&lines[i].trim()&&!lines[i].startsWith('#')&&!isH(lines[i])){const p=lines[i].split(',');if(p[0]&&p[1])D.firstSrc.push({src:p[0].trim(),users:sf(p[1])});i++;}continue;}
+    if(l.startsWith('Session source/medium')){i++;while(i<lines.length&&lines[i].trim()&&!lines[i].startsWith('#')&&!isH(lines[i])){const p=lines[i].split(',');if(p[0]&&p[1])D.sessSrc.push({src:p[0].trim(),sessions:sf(p[1])});i++;}continue;}
+    if(l.startsWith('Nth day')){i++;while(i<lines.length&&lines[i].trim()&&!lines[i].startsWith('#')&&!isH(lines[i])){const p=lines[i].split(',');if(p.length>=3)D.trend.push({day:parseInt(p[0])+1,newU:sf(p[1]),retU:sf(p[2])});i++;}continue;}
+    if(l.startsWith('Town/City,')){i++;while(i<lines.length&&lines[i].trim()&&!lines[i].startsWith('#')&&!isH(lines[i])){const p=lines[i].split(',');if(p[0]&&p[1])D.cities.push({city:p[0].trim(),users:sf(p[1])});i++;}continue;}
+    i++;
+  }
+  return D;
+}
+
+function getFilteredLI(){
+  if(!DATA.li)return[];
+  let rows=DATA.li.daily;
+  if(liSelMonth)rows=rows.filter(r=>r.month===liSelMonth);
+  if(liSelWeek!==null)rows=rows.filter(r=>r.week===liSelWeek);
+  if(liSelDay!==null)rows=rows.filter(r=>r.day===liSelDay);
+  return rows;
+}
+function getMonthLabel(ym){const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const[y,mo]=ym.split('-');return m[parseInt(mo)-1]+' '+y;}
+function fmtDate(s){if(!s||s.length!==8)return s;const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return s.slice(6,8)+' '+m[parseInt(s.slice(4,6))-1];}
+
+function buildLIFilters(){
+  if(!DATA.li)return;
+  const months=[...new Set(DATA.li.daily.map(r=>r.month))].sort();
+  if(!liSelMonth)liSelMonth=months[0];
+  document.getElementById('liMonthPills').innerHTML=months.map(m=>`<button class="fpill${m===liSelMonth?' on':''}" onclick="liSelMo('${m}',this)">${getMonthLabel(m)}</button>`).join('');
+  buildLIWeekPills();
+}
+function buildLIWeekPills(){
+  const weeks=[...new Set(DATA.li.daily.filter(r=>r.month===liSelMonth).map(r=>r.week))].sort((a,b)=>a-b);
+  document.getElementById('liWeekPills').innerHTML='<button class="fpill on" onclick="liSelWk(null,this)">All weeks</button>'+weeks.map(w=>{
+    const wr=DATA.li.daily.filter(r=>r.month===liSelMonth&&r.week===w);
+    return `<button class="fpill" onclick="liSelWk(${w},this)">Wk ${w} (${wr[0]?.day}–${wr[wr.length-1]?.day})</button>`;
+  }).join('');
+  document.getElementById('liWeekRow').classList.add('show');
+  document.getElementById('liDayRow').classList.remove('show');
+}
+function buildLIDayPills(){
+  const dayRows=DATA.li.daily.filter(r=>r.month===liSelMonth&&(liSelWeek===null||r.week===liSelWeek));
+  document.getElementById('liDayPills').innerHTML='<button class="fpill on" onclick="liSelDy(null,this)">All days</button>'+dayRows.map(r=>`<button class="fpill" onclick="liSelDy(${r.day},this)">${r.day} <span style="opacity:.7;font-size:9px;">${r.dow}</span></button>`).join('');
+  document.getElementById('liDayRow').classList.add('show');
+}
+function liSelMo(m,btn){liSelMonth=m;liSelWeek=null;liSelDay=null;document.querySelectorAll('#liMonthPills .fpill').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildLIWeekPills();updateLICrumb();refreshLICharts();}
+function liSelWk(w,btn){liSelWeek=w;liSelDay=null;document.querySelectorAll('#liWeekPills .fpill').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(w!==null)buildLIDayPills();else document.getElementById('liDayRow').classList.remove('show');updateLICrumb();refreshLICharts();}
+function liSelDy(d,btn){liSelDay=d;document.querySelectorAll('#liDayPills .fpill').forEach(b=>b.classList.remove('on'));btn.classList.add('on');updateLICrumb();refreshLICharts();}
+function updateLICrumb(){
+  const el=document.getElementById('liCrumb');const parts=[];
+  if(liSelMonth)parts.push(getMonthLabel(liSelMonth));
+  if(liSelWeek!==null){const wr=DATA.li.daily.filter(r=>r.month===liSelMonth&&r.week===liSelWeek);parts.push(`Wk ${liSelWeek} (${wr[0]?.day}–${wr[wr.length-1]?.day})`);}
+  if(liSelDay!==null){const r=DATA.li.daily.find(r=>r.month===liSelMonth&&r.day===liSelDay&&(liSelWeek===null||r.week===liSelWeek));parts.push(r?r.dow+' '+r.day:String(liSelDay));}
+  el.innerHTML=parts.map((s,i)=>`${i>0?'<span class="sep"> / </span>':''}<span${i===parts.length-1?' class="act"':''}>${s}</span>`).join('');
+}
+
+const DMFONT="'DM Sans', sans-serif";
+const BASE={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,titleFont:{family:DMFONT,size:11},bodyFont:{family:DMFONT,size:11}}}};
+const yD={grid:{color:'rgba(128,128,128,0.06)'},ticks:{font:{family:DMFONT,size:10},color:'#888'}};
+const xD={grid:{color:'rgba(128,128,128,0.06)'},ticks:{font:{family:DMFONT,size:9},color:'#888',maxRotation:0,autoSkip:true,maxTicksLimit:15}};
+const SRC_COL={direct:'#E37400',google:'#4285F4',linkedin:'#0A66C2',facebook:'#1877F2',bing:'#008373',organic:'#4285F4'};
+function srcCol(s){const k=(s||'').toLowerCase();for(const c of Object.keys(SRC_COL))if(k.includes(c))return SRC_COL[c];return '#888780';}
+const LI_COLS=['#378ADD','#1D9E75','#EF9F27','#7F77DD','#D4537E','#D85A30','#639922','#888780'];
+function mk(id,type,data,opts){const c=document.getElementById(id);if(!c)return;if(CI[id])CI[id].destroy();CI[id]=new Chart(c,{type,data,options:opts});}
+function makeXCfg(rows){const lbls=rows.map(r=>[String(r.day),r.dow]);return{...xD,ticks:{...xD.ticks,callback:(_,i)=>lbls[i]||''}};}
+
+function refreshLICharts(){
+  const rows=getFilteredLI();if(!rows.length)return;
+  const ti=rows.reduce((s,r)=>s+r.I,0),tc=rows.reduce((s,r)=>s+r.Cl,0),ts=rows.reduce((s,r)=>s+r.S,0),te=rows.reduce((s,r)=>s+r.E,0),tcv=rows.reduce((s,r)=>s+r.Cv,0),tr=rows.reduce((s,r)=>s+r.R,0);
+  const avgCTR=ti?((tc/ti)*100).toFixed(2):0,avgER=ti?((te/ti)*100).toFixed(1):0;
+  document.getElementById('liKPIs').innerHTML=`
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Spend</div><div class="kv">$${ts.toFixed(0)}</div><div class="ks">${rows.length} days</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Impressions</div><div class="kv">${ti>=1000?(ti/1000).toFixed(1)+'K':ti}</div><div class="ks">Delivered</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Clicks</div><div class="kv">${tc.toLocaleString()}</div><div class="ks">All campaigns</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Avg CTR</div><div class="kv">${avgCTR}%</div><div class="ks">Click-through</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Engagements</div><div class="kv">${te>=1000?(te/1000).toFixed(1)+'K':te}</div><div class="ks">Total</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Eng. Rate</div><div class="kv">${avgER}%</div><div class="ks">Eng/Impr.</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Conversions</div><div class="kv">${tcv}</div><div class="ks">Total</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Reach</div><div class="kv">${tr>=1000?(tr/1000).toFixed(1)+'K':tr}</div><div class="ks">Unique</div></div>`;
+
+  const titleP=liSelDay!==null?rows[0]?.dow+' '+rows[0]?.day:liSelWeek!==null?`Week ${liSelWeek} detail`:getMonthLabel(liSelMonth)+' — daily trend';
+  document.getElementById('liTrendTitle').textContent=titleP;
+  const xCfg=makeXCfg(rows);const pts=rows.length===1?6:rows.length<8?3:2;
+
+  mk('liMain','line',{labels:rows.map(r=>r.date),datasets:[
+    {label:'Impressions',data:rows.map(r=>r.I),borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',fill:true,tension:0.4,pointRadius:pts,borderWidth:2},
+    {label:'Engagements',data:rows.map(r=>r.E),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.06)',fill:true,tension:0.4,pointRadius:pts,borderWidth:2,borderDash:[4,2]}
+  ]},{...BASE,scales:{x:xCfg,y:yD}});
+  mk('liCTR','line',{labels:rows.map(r=>r.date),datasets:[{label:'CTR %',data:rows.map(r=>r.CTR),borderColor:'#7F77DD',backgroundColor:'rgba(127,119,221,0.08)',fill:true,tension:0.4,pointRadius:pts,borderWidth:2}]},{...BASE,scales:{x:xCfg,y:{...yD,ticks:{...yD.ticks,callback:v=>v.toFixed(1)+'%'}}}});
+  mk('liSpend','bar',{labels:rows.map(r=>r.date),datasets:[{label:'Spend',data:rows.map(r=>r.S),backgroundColor:rows.map(r=>r.S>12?'#D85A30':'#0A66C2'),borderRadius:3}]},{...BASE,scales:{x:xCfg,y:{...yD,ticks:{...yD.ticks,callback:v=>'$'+v}}}});
+  mk('liCPMCPC','line',{labels:rows.map(r=>r.date),datasets:[{label:'CPM',data:rows.map(r=>r.CPM),borderColor:'#D4537E',tension:0.4,pointRadius:pts,borderWidth:2,backgroundColor:'transparent'},{label:'CPC',data:rows.map(r=>r.CPC),borderColor:'#1D9E75',tension:0.4,pointRadius:pts,borderWidth:2,backgroundColor:'transparent',borderDash:[4,2]}]},{...BASE,scales:{x:xCfg,y:{...yD,ticks:{...yD.ticks,callback:v=>'$'+v.toFixed(2)}}}});
+  mk('liReach','bar',{labels:rows.map(r=>r.date),datasets:[{label:'Impressions',data:rows.map(r=>r.I),backgroundColor:'#0A66C2',borderRadius:2},{label:'Reach',data:rows.map(r=>r.R),backgroundColor:'#B5D4F4',borderRadius:2}]},{...BASE,scales:{x:xCfg,y:yD}});
+
+  const cnames=Object.keys(DATA.li.campaigns),cvals=Object.values(DATA.li.campaigns);
+  const mxS=Math.max(...cvals.map(c=>c.S))||1;
+  let tHTML=`<div style="display:flex;padding:0 0 6px;border-bottom:.5px solid var(--color-border-tertiary);margin-bottom:2px;font-size:10px;font-weight:600;color:var(--color-text-secondary);letter-spacing:0.04em;text-transform:uppercase;">
+    <span style="flex:1;">Campaign</span><span style="width:52px;text-align:right;">Spend</span><span style="width:58px;text-align:right;">Impr.</span><span style="width:50px;text-align:right;">Clicks</span><span style="width:44px;text-align:right;">CTR</span><span style="width:55px;text-align:right;">Eng.</span><span style="width:42px;text-align:right;">Conv.</span></div>`;
+  cnames.forEach((n,i)=>{
+    const c=cvals[i],ctr=c.I?((c.Cl/c.I)*100).toFixed(1):0,bw=Math.round((c.S/mxS)*45);
+    tHTML+=`<div style="display:flex;align-items:center;padding:7px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:11px;">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;font-weight:500;" title="${n}">${n}</span>
+      <span style="width:52px;text-align:right;"><div style="display:flex;align-items:center;justify-content:flex-end;gap:4px;"><div style="height:4px;border-radius:2px;background:${LI_COLS[i%LI_COLS.length]};width:${bw}px;"></div>$${c.S.toFixed(0)}</div></span>
+      <span style="width:58px;text-align:right;">${(c.I/1000).toFixed(1)}K</span><span style="width:50px;text-align:right;">${c.Cl.toLocaleString()}</span><span style="width:44px;text-align:right;">${ctr}%</span><span style="width:55px;text-align:right;">${(c.E/1000).toFixed(1)}K</span><span style="width:42px;text-align:right;">${c.Cv}</span></div>`;
+  });
+  document.getElementById('liCampTable').innerHTML=tHTML;
+}
+
+function buildDemoCharts(){
+  const dm=DATA.dm;
+  if(!dm){document.getElementById('demoNoData').style.display='block';document.getElementById('demoTabs').style.display='none';return;}
+  document.getElementById('demoNoData').style.display='none';document.getElementById('demoTabs').style.display='flex';
+  const xH={grid:{color:'rgba(128,128,128,0.06)'},ticks:{font:{family:DMFONT,size:10},color:'#888',callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}};
+  const yH={grid:{color:'rgba(128,128,128,0.06)'},ticks:{font:{family:DMFONT,size:10},color:'#888'}};
+
+  function barList(el,rows,color,showCTR){
+    const mx=Math.max(...rows.map(r=>r.imp))||1;
+    el.innerHTML='<h3 style="font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-bottom:9px;font-family:\'DM Sans\',sans-serif;">Detailed breakdown — impressions &amp; CTR</h3>'+
+      rows.map(r=>`<div class="dbar-row"><div class="dbar-label" title="${r.name}">${r.name}</div><div class="dbar-track"><div class="dbar-fill" style="width:${Math.round(r.imp/mx*100)}%;background:${color}"></div></div><div class="dbar-val">${r.imp>=1000?(r.imp/1000).toFixed(1)+'K':r.imp}</div><div class="dbar-extra">${r.imp_pct.toFixed(1)}%</div>${showCTR?`<div style="flex:0 0 42px;text-align:right;font-size:10px;color:var(--color-text-secondary);">${r.ctr.toFixed(1)}% CTR</div>`:''}</div>`).join('');
+  }
+
+  const sen=(dm['Job Seniority']?.rows||[]);
+  if(sen.length){
+    mk('dSenPie','doughnut',{labels:sen.map(r=>r.name),datasets:[{data:sen.map(r=>r.imp),backgroundColor:LI_COLS,borderWidth:2,borderColor:'transparent'}]},{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{titleFont:{family:DMFONT},bodyFont:{family:DMFONT},callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed.toLocaleString()} (${sen[ctx.dataIndex].imp_pct.toFixed(1)}%)`}}}});
+    mk('dSenCTR','bar',{labels:sen.map(r=>r.name),datasets:[{label:'CTR %',data:sen.map(r=>r.ctr),backgroundColor:LI_COLS,borderRadius:4}]},{...BASE,scales:{x:{...xH},y:{...yH,ticks:{...yH.ticks,callback:v=>v.toFixed(1)+'%'}}}});
+    barList(document.getElementById('dSenBars'),sen,'#0A66C2',true);
+  }
+  const func=(dm['Job Function']?.rows||[]).slice(0,8);
+  if(func.length){
+    mk('dFuncBar','bar',{labels:func.map(r=>r.name),datasets:[{label:'Impressions',data:func.map(r=>r.imp),backgroundColor:LI_COLS,borderRadius:4}]},{...BASE,indexAxis:'y',scales:{x:xH,y:yH}});
+    mk('dFuncCTR','bar',{labels:func.map(r=>r.name),datasets:[{label:'CTR %',data:func.map(r=>r.ctr),backgroundColor:LI_COLS,borderRadius:4}]},{...BASE,indexAxis:'y',scales:{x:{...xH,ticks:{...xH.ticks,callback:v=>v.toFixed(1)+'%'}},y:yH}});
+    barList(document.getElementById('dFuncBars'),func,'#378ADD',true);
+  }
+  const title=(dm['Job Title']?.rows||[]).slice(0,12);if(title.length)barList(document.getElementById('dTitleBars'),title,'#7F77DD',true);
+  const ind=(dm['Company Industry']?.rows||[]).slice(0,10);
+  if(ind.length){
+    const hI=Math.max(ind.length*38+60,250);document.getElementById('dIndBar').parentElement.style.height=hI+'px';
+    mk('dIndBar','bar',{labels:ind.map(r=>r.name),datasets:[{label:'Impressions',data:ind.map(r=>r.imp),backgroundColor:ind.map((_,i)=>i===0?'#0A66C2':LI_COLS[i%LI_COLS.length]),borderRadius:4}]},{...BASE,indexAxis:'y',scales:{x:xH,y:yH}});
+    barList(document.getElementById('dIndBars'),ind,'#0A66C2',true);
+  }
+  const comp=(dm['Company Name']?.rows||[]).slice(0,15);if(comp.length)barList(document.getElementById('dCompBars'),comp,'#185FA5',true);
+  const sz=(dm['Company Size']?.rows||[]);
+  if(sz.length){
+    mk('dSzPie','doughnut',{labels:sz.map(r=>r.name),datasets:[{data:sz.map(r=>r.imp),backgroundColor:LI_COLS,borderWidth:2,borderColor:'transparent'}]},{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{titleFont:{family:DMFONT},bodyFont:{family:DMFONT},callbacks:{label:ctx=>` ${ctx.label}: ${sz[ctx.dataIndex].imp_pct.toFixed(1)}%`}}}});
+    mk('dSzCTR','bar',{labels:sz.map(r=>r.name),datasets:[{label:'CTR %',data:sz.map(r=>r.ctr),backgroundColor:LI_COLS,borderRadius:4}]},{...BASE,indexAxis:'y',scales:{x:{...xH,ticks:{...xH.ticks,callback:v=>v.toFixed(1)+'%'}},y:yH}});
+    barList(document.getElementById('dSzBars'),sz,'#1D9E75',true);
+  }
+  const loc=(dm['Location']?.rows||[]).slice(0,15);if(loc.length)barList(document.getElementById('dLocBars'),loc,'#D4537E',true);
+  const ctry=(dm['Contextual Country/Region']?.rows||[]);
+  if(ctry.length){
+    mk('dCtryPie','doughnut',{labels:ctry.map(r=>r.name),datasets:[{data:ctry.map(r=>r.imp),backgroundColor:LI_COLS,borderWidth:2,borderColor:'transparent'}]},{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{titleFont:{family:DMFONT},bodyFont:{family:DMFONT},callbacks:{label:ctx=>` ${ctx.label}: ${ctry[ctx.dataIndex].imp_pct.toFixed(1)}%`}}}});
+    mk('dCtryClk','bar',{labels:ctry.map(r=>r.name),datasets:[{label:'Clicks',data:ctry.map(r=>r.clk),backgroundColor:LI_COLS,borderRadius:4}]},{...BASE,scales:{x:xD,y:yD}});
+  }
+}
+
+function buildGACharts(){
+  const ga=DATA.ga;if(!ga){document.getElementById('gaKPIs').innerHTML=`<div class="no-data" style="grid-column:1/-1;">Upload GA4 file to view website analytics.</div>`;return;}
+  const ov=ga.overview||{};const totS=ga.sessSrc.reduce((s,r)=>s+r.sessions,0);
+  document.getElementById('gaKPIs').innerHTML=`
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Active Users</div><div class="kv">${ov.activeUsers||0}</div><div class="ks">Period</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>New Users</div><div class="kv">${ov.newUsers||0}</div><div class="ks">${ov.activeUsers?Math.round(ov.newUsers/ov.activeUsers*100):0}%</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Events</div><div class="kv">${(ov.eventCount||0).toLocaleString()}</div><div class="ks">Interactions</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Avg Engage</div><div class="kv">${ov.avgEngagement?ov.avgEngagement.toFixed(1)+'s':'—'}</div><div class="ks">Per user</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Sessions</div><div class="kv">${totS}</div><div class="ks">All sources</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Page Views</div><div class="kv">${ga.pages.reduce((s,p)=>s+p.views,0)}</div><div class="ks">All pages</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Top City</div><div class="kv" style="font-size:13px;">${ga.cities[0]?.city||'—'}</div><div class="ks">${ga.cities[0]?.users||0} users</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Top Source</div><div class="kv" style="font-size:12px;">${ga.firstSrc[0]?.src.split('/')[0].trim()||'—'}</div><div class="ks">${ga.firstSrc[0]?.users||0} users</div></div>`;
+  if(ga.trend.length)mk('gaMain','bar',{labels:ga.trend.map(r=>r.day),datasets:[{label:'New',data:ga.trend.map(r=>r.newU),backgroundColor:'#E37400',borderRadius:2,stack:'s'},{label:'Returning',data:ga.trend.map(r=>r.retU),backgroundColor:'#1D9E75',borderRadius:2,stack:'s'}]},{...BASE,scales:{x:xD,y:yD}});
+  const fs=ga.firstSrc,totU=fs.reduce((s,r)=>s+r.users,0)||1;
+  if(fs.length){
+    const sl=document.getElementById('gaSrcLeg');sl.innerHTML=fs.slice(0,4).map(r=>`<span class="li-item"><span class="ld" style="background:${srcCol(r.src)}"></span>${r.src.split('/')[0].trim()} (${Math.round(r.users/totU*100)}%)</span>`).join('');
+    mk('gaSrcPie','doughnut',{labels:fs.map(r=>r.src),datasets:[{data:fs.map(r=>r.users),backgroundColor:fs.map(r=>srcCol(r.src)),borderWidth:2,borderColor:'transparent'}]},{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{titleFont:{family:DMFONT},bodyFont:{family:DMFONT},callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/totU*100)}%)`}}}});
+    mk('gaSrcBar','bar',{labels:ga.sessSrc.map(r=>r.src.split('/')[0].trim()),datasets:[{label:'Sessions',data:ga.sessSrc.map(r=>r.sessions),backgroundColor:ga.sessSrc.map(r=>srcCol(r.src)),borderRadius:4}]},{...BASE,scales:{x:xD,y:yD}});
+  }
+  if(ga.pages.length){
+    const bc=b=>b>0.5?'background:#FAEEDA;color:#633806;':b>0.2?'background:#FFF3CD;color:#7B5800;':'background:#EAF3DE;color:#27500A;';
+    let h=`<div style="display:flex;padding:0 0 6px;border-bottom:.5px solid var(--color-border-tertiary);margin-bottom:2px;font-size:10px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;"><span style="flex:1;">Page</span><span style="width:46px;text-align:right;">Views</span><span style="width:52px;text-align:right;">Users</span><span style="width:70px;text-align:right;">Bounce</span></div>`;
+    ga.pages.forEach(p=>{h+=`<div style="display:flex;align-items:center;padding:7px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:11px;"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;" title="${p.title}">${p.title}</span><span style="width:46px;text-align:right;font-weight:600;">${p.views}</span><span style="width:52px;text-align:right;">${p.activeUsers}</span><span style="width:70px;text-align:right;"><span style="font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600;${bc(p.bounceRate)}">${(p.bounceRate*100).toFixed(1)}%</span></span></div>`;});
+    document.getElementById('gaPageTable').innerHTML=h;
+  }
+  if(ga.cities.length){
+    const mx=ga.cities[0].users;const cc=['#E37400','#378ADD','#378ADD','#378ADD','#378ADD','#7F77DD','#7F77DD','#D4537E'];
+    document.getElementById('gaCityBars').innerHTML=ga.cities.slice(0,10).map((c,i)=>`<div class="dbar-row"><div class="dbar-label">${c.city}</div><div class="dbar-track"><div class="dbar-fill" style="width:${Math.round(c.users/mx*100)}%;background:${cc[i]||'#888'}"></div></div><div class="dbar-val">${c.users}</div></div>`).join('');
+  }
+}
+
+function buildCross(){
+  const li=DATA.li,ga=DATA.ga;const liT=li?.totals||{};const gaOv=ga?.overview||{};
+  const liRef=ga?.firstSrc?.find(r=>r.src.toLowerCase().includes('linkedin'));
+  mk('crReach','bar',{labels:['LI Ad Reach','GA Active Users'],datasets:[{label:'People',data:[liT.R||0,gaOv.activeUsers||0],backgroundColor:['#0A66C2','#E37400'],borderRadius:6}]},{...BASE,scales:{x:xD,y:{...yD,ticks:{...yD.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}}}});
+  mk('crClicks','bar',{labels:['LI Clicks','GA Sessions'],datasets:[{label:'Count',data:[liT.Cl||0,ga?.sessSrc?.reduce((s,r)=>s+r.sessions,0)||0],backgroundColor:['#378ADD','#E37400'],borderRadius:6}]},{...BASE,scales:{x:xD,y:{...yD,ticks:{...yD.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}}}});
+  const totU=gaOv.activeUsers||1;
+  const attrEl=document.getElementById('crossAttr');
+  if(li&&ga&&liRef){
+    attrEl.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;">
+      <div style="text-align:center;padding:14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);"><div style="font-size:9px;font-weight:600;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">LinkedIn spend</div><div style="font-size:20px;font-weight:700;color:#0A66C2;letter-spacing:-0.5px;">$${(liT.S||0).toFixed(0)}</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;">Total invested</div></div>
+      <div style="text-align:center;padding:14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);"><div style="font-size:9px;font-weight:600;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">LinkedIn → website</div><div style="font-size:20px;font-weight:700;color:#1D9E75;letter-spacing:-0.5px;">${liRef.users} users</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;">${Math.round(liRef.users/totU*100)}% of all traffic</div></div>
+      <div style="text-align:center;padding:14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);"><div style="font-size:9px;font-weight:600;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">Cost per web user</div><div style="font-size:20px;font-weight:700;color:#E37400;letter-spacing:-0.5px;">$${liRef.users?((liT.S||0)/liRef.users).toFixed(0):'—'}</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;">LI spend ÷ referrals</div></div>
+    </div>`;
+  } else {attrEl.innerHTML=`<div class="no-data">Upload both LinkedIn and GA4 files for attribution analysis.</div>`;}
+  const liCPM=li&&liT.I?(liT.S/liT.I*1000).toFixed(2):null;
+  const liCPA=li&&liT.Cv?((liT.S||0)/liT.Cv).toFixed(0):null;
+  const gaEng=ga?.overview?.avgEngagement?.toFixed(1);
+  document.getElementById('crossEff').innerHTML=`
+    ${liCPM?`<div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Avg CPM</div><div class="kv">$${liCPM}</div><div class="ks">LI cost per 1K</div></div>`:''}
+    ${liCPA?`<div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Cost/Conv.</div><div class="kv">$${liCPA}</div><div class="ks">LI spend / conv.</div></div>`:''}
+    ${gaEng?`<div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Avg Eng. Time</div><div class="kv">${gaEng}s</div><div class="ks">GA4 per session</div></div>`:''}`;
+  const srcEl=document.getElementById('crossSrc');const allSrc=[];
+  if(ga?.firstSrc)ga.firstSrc.forEach(r=>allSrc.push({src:r.src,val:r.users,type:'ga'}));
+  if(li?.campaigns)Object.entries(li.campaigns).forEach(([n,v])=>allSrc.push({src:'LI: '+n.split(' ')[0]+' '+n.split(' ')[1],val:v.Cl,type:'li'}));
+  if(allSrc.length){const mx=Math.max(...allSrc.map(r=>r.val))||1;srcEl.innerHTML='<h3 style="font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-bottom:9px;font-family:\'DM Sans\',sans-serif;">All traffic &amp; engagement sources</h3>'+allSrc.map(r=>`<div class="dbar-row"><div class="dbar-label" title="${r.src}">${r.src}</div><div class="dbar-track"><div class="dbar-fill" style="width:${Math.round(r.val/mx*100)}%;background:${r.type==='li'?'#0A66C2':'#E37400'}"></div></div><div class="dbar-val">${r.val}</div><div style="width:20px;text-align:right;"><span style="font-size:9px;padding:1px 4px;border-radius:8px;${r.type==='li'?'background:rgba(10,102,194,0.1);color:#0A66C2;':'background:rgba(227,116,0,0.1);color:#E37400;'}">${r.type==='li'?'in':'GA'}</span></div></div>`).join('');}
+}
+
+function buildOverview(){
+  const li=DATA.li,ga=DATA.ga;const liT=li?.totals||{};const gaOv=ga?.overview||{};const liRef=ga?.firstSrc?.find(r=>r.src.toLowerCase().includes('linkedin'));
+  document.getElementById('ovKPIs').innerHTML=`
+    ${li?`<div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Ad Spend</div><div class="kv">$${liT.S?.toFixed(0)||0}</div><div class="ks">LinkedIn</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Impressions</div><div class="kv">${liT.I>=1000?(liT.I/1000).toFixed(1)+'K':liT.I||0}</div><div class="ks">LinkedIn ads</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Ad Clicks</div><div class="kv">${(liT.Cl||0).toLocaleString()}</div><div class="ks">LinkedIn ads</div></div>
+    <div class="kc li-kc"><div class="kl"><div class="kl-dot" style="background:#0A66C2;"></div>Conversions</div><div class="kv">${liT.Cv||0}</div><div class="ks">LinkedIn</div></div>`:''}
+    ${ga?`<div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Active Users</div><div class="kv">${gaOv.activeUsers||0}</div><div class="ks">Website</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Sessions</div><div class="kv">${ga?.sessSrc?.reduce((s,r)=>s+r.sessions,0)||0}</div><div class="ks">Website</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Page Views</div><div class="kv">${ga?.pages?.reduce((s,p)=>s+p.views,0)||0}</div><div class="ks">Website</div></div>
+    <div class="kc ga-kc"><div class="kl"><div class="kl-dot" style="background:#E37400;"></div>Avg Engage</div><div class="kv">${gaOv.avgEngagement?gaOv.avgEngagement.toFixed(1)+'s':'—'}</div><div class="ks">Per user</div></div>`:''}
+    ${li&&ga?`<div class="kc both-kc"><div class="kl"><div class="kl-dot" style="background:#1D9E75;"></div>LI→Site</div><div class="kv">${liRef?.users||0}</div><div class="ks">LinkedIn referral</div></div>`:''}`;
+  const fg=document.getElementById('funnelGrid');
+  if(li&&ga){
+    const ctr=liT.I?((liT.Cl/liT.I)*100).toFixed(1):0;const liWebU=liRef?.users||0;const liWebPct=gaOv.activeUsers?((liWebU/gaOv.activeUsers)*100).toFixed(0):0;
+    fg.innerHTML=`<div class="funnel-step"><div class="funnel-label">Ad Impressions</div><div class="funnel-val" style="color:#0A66C2;">${(liT.I/1000).toFixed(1)}K</div><div class="funnel-sub">LinkedIn ads</div><div class="funnel-src" style="color:#0A66C2;">in</div></div>
+      <div class="funnel-step"><div class="funnel-label">Ad Clicks</div><div class="funnel-val" style="color:#378ADD;">${(liT.Cl||0).toLocaleString()}</div><div class="funnel-sub">CTR: ${ctr}%</div><div class="funnel-src" style="color:#0A66C2;">in</div></div>
+      <div class="funnel-step"><div class="funnel-label">Website Users</div><div class="funnel-val" style="color:#E37400;">${gaOv.activeUsers||0}</div><div class="funnel-sub">${liWebU} from LinkedIn (${liWebPct}%)</div><div class="funnel-src" style="color:#E37400;">GA</div></div>
+      <div class="funnel-step"><div class="funnel-label">Conversions</div><div class="funnel-val" style="color:#1D9E75;">${liT.Cv||0}</div><div class="funnel-sub">LI attributed</div><div class="funnel-src" style="color:#0A66C2;">in</div></div>`;
+  } else {fg.innerHTML=`<div style="grid-column:1/-1;" class="no-data">Upload both files to see the cross-channel funnel.</div>`;}
+  if(li){
+    const d=li.daily;const xLbls=d.map(r=>[String(r.day),r.dow]);const xCfg={...xD,ticks:{...xD.ticks,callback:(_,i)=>xLbls[i]}};
+    mk('ovLITrend','bar',{labels:d.map(r=>r.date),datasets:[{label:'Spend ($)',data:d.map(r=>r.S),backgroundColor:'#0A66C2',yAxisID:'y',borderRadius:2},{label:'Clicks',data:d.map(r=>r.Cl),type:'line',borderColor:'#EF9F27',backgroundColor:'transparent',tension:0.4,pointRadius:2,borderWidth:2,yAxisID:'y2',borderDash:[4,2]}]},{...BASE,scales:{x:xCfg,y:{...yD,position:'left',ticks:{...yD.ticks,callback:v=>'$'+v}},y2:{position:'right',grid:{drawOnChartArea:false},ticks:{font:{family:DMFONT,size:10},color:'#888',callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}}}});
+  }
+  if(ga&&ga.trend.length)mk('ovGATrend','bar',{labels:ga.trend.map(r=>r.day),datasets:[{label:'New',data:ga.trend.map(r=>r.newU),backgroundColor:'#E37400',borderRadius:2,stack:'s'},{label:'Ret',data:ga.trend.map(r=>r.retU),backgroundColor:'#1D9E75',borderRadius:2,stack:'s'}]},{...BASE,scales:{x:xD,y:yD}});
+}
+
+async function buildDash(){
+  if(RAW.li)try{DATA.li=parseLI(RAW.li);}catch(e){console.error(e);}
+  if(RAW.dm)try{DATA.dm=parseDM(RAW.dm);}catch(e){console.error(e);}
+  if(RAW.ga)try{DATA.ga=parseGA(RAW.ga);}catch(e){console.error(e);}
+  if(!DATA.li&&!DATA.dm&&!DATA.ga){alert('Could not parse any file.');return;}
+  const id='mkt_'+Date.now();
+  const label=buildLabel();
+  const entry={id,label,uploadedAt:new Date().toISOString(),hasLI:!!DATA.li,hasDM:!!DATA.dm,hasGA:!!DATA.ga};
+  if(RAW.li)await ss('mkt_li_'+id,RAW.li);if(RAW.dm)await ss('mkt_dm_'+id,RAW.dm);if(RAW.ga)await ss('mkt_ga_'+id,RAW.ga);
+  const sess=await getSess();sess.unshift(entry);if(sess.length>15)sess.pop();await saveSess(sess);
+  curSess=id;renderAll(label);await refreshHistUI();
+}
+function buildLabel(){const p=[];if(DATA.li)p.push('LinkedIn');if(DATA.dm)p.push('Demographics');if(DATA.ga&&DATA.ga.meta.startDate)p.push(`GA ${fmtDate(DATA.ga.meta.startDate)}–${fmtDate(DATA.ga.meta.endDate)}`);else if(DATA.ga)p.push('GA4');return p.join(' + ')||'Marketing Session';}
+
+async function loadSession(id){
+  const liC=await sg('mkt_li_'+id),dmC=await sg('mkt_dm_'+id),gaC=await sg('mkt_ga_'+id);
+  DATA={li:null,dm:null,ga:null};
+  if(liC)try{DATA.li=parseLI(liC);}catch{}if(dmC)try{DATA.dm=parseDM(dmC);}catch{}if(gaC)try{DATA.ga=parseGA(gaC);}catch{}
+  curSess=id;const sess=await getSess();const e=sess.find(s=>s.id===id)||{label:'Session'};
+  renderAll(e.label);await refreshHistUI();document.getElementById('histDrawer').classList.remove('open');
+}
+async function deleteSession(id,e){
+  e.stopPropagation();if(!confirm('Remove this session?'))return;
+  const sess=await getSess();const idx=sess.findIndex(s=>s.id===id);if(idx>-1)sess.splice(idx,1);await saveSess(sess);
+  await sd('mkt_li_'+id);await sd('mkt_dm_'+id);await sd('mkt_ga_'+id);
+  if(curSess===id){sess.length>0?await loadSession(sess[0].id):goImport();}else await refreshHistUI();
+}
+
+function renderAll(label){
+  const li=DATA.li,ga=DATA.ga;
+  document.getElementById('hdrSub').textContent=(li?.account||ga?.meta?.account||'PatternLab')+' · Marketing Dashboard';
+  const period=ga?.meta?.startDate?`${fmtDate(ga.meta.startDate)} – ${fmtDate(ga.meta.endDate)}`:ga?'GA4 data':'—';
+  document.getElementById('hdrPeriod').innerHTML=`<i class="ti ti-calendar" aria-hidden="true"></i> ${period}`;
+  document.getElementById('histBtn').style.display='flex';document.getElementById('reimportBtn').style.display='flex';
+  const dsRow=document.getElementById('dsRow');
+  dsRow.innerHTML=`
+    ${li?`<div class="ds-item"><div class="ds-dot" style="background:#0A66C2;"></div>LinkedIn Ads connected</div>`:'<div class="ds-item" style="opacity:.4;"><div class="ds-dot" style="background:#ccc;"></div>LinkedIn Ads — not uploaded</div>'}
+    <div class="ds-sep"></div>
+    ${DATA.dm?`<div class="ds-item"><div class="ds-dot" style="background:#185FA5;"></div>LinkedIn Demographics connected</div>`:'<div class="ds-item" style="opacity:.4;"><div class="ds-dot" style="background:#ccc;"></div>Demographics — not uploaded</div>'}
+    <div class="ds-sep"></div>
+    ${ga?`<div class="ds-item"><div class="ds-dot" style="background:#E37400;"></div>Google Analytics connected</div>`:'<div class="ds-item" style="opacity:.4;"><div class="ds-dot" style="background:#ccc;"></div>Google Analytics — not uploaded</div>'}`;
+  document.getElementById('importScreen').style.display='none';document.getElementById('dashScreen').style.display='block';
+  document.querySelectorAll('.nvb').forEach((b,i)=>b.classList.toggle('on',i===0));
+  document.querySelectorAll('.vp').forEach((p,i)=>p.classList.toggle('on',i===0));
+  buildOverview();
+  if(li){liSelMonth=null;liSelWeek=null;liSelDay=null;buildLIFilters();refreshLICharts();}
+  else{document.getElementById('liKPIs').innerHTML=`<div class="no-data" style="grid-column:1/-1;">Upload LinkedIn Ads file to view campaign analytics.</div>`;}
+  buildDemoCharts();buildGACharts();buildCross();
+}
+
+function timeAgo(iso){const d=Date.now()-new Date(iso).getTime(),m=Math.floor(d/60000),h=Math.floor(m/60),dy=Math.floor(h/24);return dy>0?dy+'d ago':h>0?h+'h ago':m>0?m+'m ago':'just now';}
+async function refreshHistUI(){
+  const sess=await getSess();
+  const hb=document.getElementById('histBadge');if(hb){hb.textContent=sess.length||'';hb.style.display=sess.length?'':'none';}
+  const dl=document.getElementById('histDrawerList');
+  if(dl)dl.innerHTML=sess.length?sess.map(s=>`<div style="display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;border:.5px solid var(--color-border-tertiary);background:${curSess===s.id?'#1a1a1a':'var(--color-background-primary)'};cursor:pointer;font-size:11px;color:${curSess===s.id?'#fff':'var(--color-text-secondary)'};white-space:nowrap;" onclick="loadSession('${s.id}')">
+    ${s.hasLI?'<span style="width:11px;height:11px;border-radius:2px;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center;font-size:7px;color:#fff;font-style:italic;font-weight:700;">in</span>':''}
+    ${s.hasDM?'<span style="width:11px;height:11px;border-radius:2px;background:#185FA5;display:inline-flex;align-items:center;justify-content:center;font-size:7px;color:#fff;font-weight:700;">D</span>':''}
+    ${s.hasGA?'<span style="width:11px;height:11px;border-radius:2px;background:#E37400;display:inline-flex;align-items:center;justify-content:center;font-size:6px;color:#fff;font-weight:700;">GA</span>':''}
+    <span>${s.label}</span><span style="font-size:9px;opacity:.6;">${timeAgo(s.uploadedAt)}</span>
+    <span onclick="deleteSession('${s.id}',event)" style="margin-left:2px;opacity:.5;cursor:pointer;">×</span>
+  </div>`).join(''):'<div style="font-size:11px;color:var(--color-text-secondary);">No saved sessions yet.</div>';
+  const ip=document.getElementById('importHistPills');
+  if(ip&&sess.length){document.getElementById('histSection').style.display='block';ip.innerHTML=sess.map(s=>`<div class="hpill" onclick="loadSession('${s.id}')" style="display:flex;align-items:center;gap:4px;">${s.hasLI?'<span style="font-size:9px;background:#0A66C2;color:#fff;padding:1px 4px;border-radius:3px;">in</span>':''}${s.hasDM?'<span style="font-size:9px;background:#185FA5;color:#fff;padding:1px 4px;border-radius:3px;">D</span>':''}${s.hasGA?'<span style="font-size:9px;background:#E37400;color:#fff;padding:1px 4px;border-radius:3px;">GA</span>':''} ${s.label} <span style="opacity:.6;font-size:9px;">${timeAgo(s.uploadedAt)}</span></div>`).join('');}
+}
+function toggleHist(){document.getElementById('histDrawer').classList.toggle('open');}
+function goImport(){document.getElementById('dashScreen').style.display='none';document.getElementById('importScreen').style.display='block';RAW={li:null,dm:null,ga:null};DATA={li:null,dm:null,ga:null};['statLI','statDM','statGA'].forEach(id=>{const e=document.getElementById(id);if(e){e.className='fstat';e.textContent='No file selected';}});['dropLI','dropDM','dropGA'].forEach(id=>{const e=document.getElementById(id);if(e)e.className='imp-card';});['fileLI','fileDM','fileGA'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('genBtn').classList.remove('ready');document.getElementById('partialNote').style.display='none';refreshHistUI();}
+function swNav(id,btn){document.querySelectorAll('.nvb').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.vp').forEach(p=>p.classList.remove('on'));btn.classList.add('on');document.getElementById('v'+id).classList.add('on');}
+function swDemo(id,btn){document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.dvp').forEach(p=>p.classList.remove('on'));btn.classList.add('on');document.getElementById('d'+id).classList.add('on');}
+
+window.addEventListener('load',async()=>{
+  await refreshHistUI();
+  const sess=await getSess();
+  if(sess.length>0){const id=sess[0].id;const liC=await sg('mkt_li_'+id);const dmC=await sg('mkt_dm_'+id);const gaC=await sg('mkt_ga_'+id);if(liC||dmC||gaC){DATA={li:null,dm:null,ga:null};if(liC)try{DATA.li=parseLI(liC);}catch{}if(dmC)try{DATA.dm=parseDM(dmC);}catch{}if(gaC)try{DATA.ga=parseGA(gaC);}catch{}curSess=id;renderAll(sess[0].label);}}
+});
+</script>
+</body>
+</html>
